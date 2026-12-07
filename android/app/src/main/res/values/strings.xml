@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">חומת אש</string>
+    <string name="notif_title">חומת האש פעילה</string>
+    <string name="start">הפעל</string>
+    <string name="stop">עצור</string>
+    <string name="status_on">פעילה</string>
+    <string name="status_off">כבויה</string>
+    <string name="vpn_settings">הגדרות VPN (חסימה ללא VPN)</string>
+
+    <string name="tab_allowed">מותרות</string>
+    <string name="tab_blocked">אסורות</string>
+    <string name="tab_rules">עם כללים</string>
+    <string name="default_allow">אפליקציות שלא הוגדרו: מותרות (אם מבוטל: אסורות)</string>
+
+    <string name="move_allowed">מותרת (ללא הגבלה)</string>
+    <string name="move_blocked">אסורה (חסומה לגמרי)</string>
+    <string name="move_rules">עם כללים…</string>
+
+    <string name="sum_wifi">ווייפי</string>
+    <string name="sum_cell">סים</string>
+    <string name="sum_trusted">רק ברשת מהימנה</string>
+    <string name="sum_white">רשימה לבנה</string>
+    <string name="sum_black">רשימה שחורה</string>
+
+    <string name="rules_title">כללים עבור %1$s</string>
+    <string name="rule_wifi">אישור לחיבור ווייפי</string>
+    <string name="rule_cell">אישור לחיבור סים (רשת סלולרית)</string>
+    <string name="rule_trusted">אישור רק ברשת מהימנה (נטפרי / אתרוג וכד\')</string>
+    <string name="rule_list_none">ללא סינון כתובות</string>
+    <string name="rule_list_white">רשימה לבנה: מותר רק לכתובות שברשימה</string>
+    <string name="rule_list_black">רשימה שחורה: חסום רק לכתובות שברשימה</string>
+    <string name="rule_entries_hint">כתובות ודומיינים, אחד בכל שורה: כתובת IP, טווח (10.0.0.0/8) או דומיין (כולל תתי-דומיינים).</string>
+    <string name="rule_no_net_warning">שים לב: בלי ווייפי ובלי סים האפליקציה לא תקבל אינטרנט.</string>
+    <string name="save">שמור</string>
+
+    <string name="trusted_networks">רשתות מהימנות</string>
+    <string name="trusted_add_current">סמן את הרשת הנוכחית</string>
+    <string name="trusted_none">עדיין לא סומנה רשת. התחבר לרשת המסוננת (ווייפי או סים) ולחץ \"סמן את הרשת הנוכחית\".</string>
+    <string name="trusted_added">נוספה: %1$s</string>
+    <string name="net_wifi">ווייפי: %1$s</string>
+    <string name="net_cell">סלולרי: %1$s</string>
+    <string name="delete_confirm">להסיר את %1$s מהרשתות המהימנות?</string>
+    <string name="need_location">אנדרואיד דורש הרשאת מיקום כדי לקרוא את שם רשת הווייפי. ההרשאה משמשת רק לכך.</string>
+    <string name="no_current_net">לא ניתן לזהות את הרשת הנוכחית.</string>
+</resources>
