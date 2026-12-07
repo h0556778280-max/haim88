@@ -64,7 +64,13 @@ android/              פרויקט Gradle (Kotlin)
 build-native.sh       בונה את libfwcore.so לכל הארכיטקטורות
 ```
 
-## בנייה
+## APK מוכן (בלי להתקין כלום אצלך)
+
+אחרי שהפרויקט בגיטהב: לשונית **Actions ← Build APK ← Run workflow**. בסיום (כמה דקות) מורידים את
+`firewall-debug-apk` מתחתית דף הריצה. הקובץ חתום במפתח debug ומתאים להתקנה אישית
+(מאפשרים "התקנה ממקורות לא ידועים"). ל-Google Play נדרשת חתימת release משלך.
+
+## בנייה מקומית
 
 1. התקן Android Studio + NDK, ואז:
    ```
