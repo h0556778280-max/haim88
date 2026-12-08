@@ -16,8 +16,25 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
+    // חתימת release: מפתח מהסביבה (CI). בלי מפתח, ה-APK יוצא לא חתום.
+    val ksPath = System.getenv("KEYSTORE_PATH")
+    signingConfigs {
+        if (ksPath != null) {
+            create("release") {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
-        release { isMinifyEnabled = false }
+        release {
+            // בכוונה בלי R8/minify: הליבה קוראת ל-protect ול-uidOf לפי שם דרך JNI, ושינוי שמות ישבור אותן.
+            isMinifyEnabled = false
+            if (ksPath != null) signingConfig = signingConfigs.getByName("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

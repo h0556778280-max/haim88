@@ -1,4 +1,4 @@
-name: Build APK
+name: Build release APK
 
 on:
   push:
@@ -43,11 +43,39 @@ jobs:
         with:
           gradle-version: "8.10.2"
 
-      - name: Build debug APK
+      - name: Prepare signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD_SECRET: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS_SECRET: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD_SECRET: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD_SECRET" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$KEY_ALIAS_SECRET" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD_SECRET" >> "$GITHUB_ENV"
+            echo "Using the signing key from repository secrets."
+          else
+            # אין מפתח קבוע: יוצרים מפתח חד-פעמי. ה-APK ניתן להתקנה, אבל כל ריצה חותמת במפתח אחר,
+            # ולכן עדכון מעל גרסה קודמת דורש הסרה והתקנה מחדש. מפתח קבוע: ראה README.
+            PASS="$(openssl rand -hex 16)"
+            echo "::add-mask::$PASS"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -alias fw \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" -dname "CN=Firewall"
+            echo "KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=fw" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            echo "No signing secrets: generated a throwaway key."
+          fi
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build release APK
         working-directory: android
-        run: gradle assembleDebug
+        run: gradle assembleRelease
 
       - uses: actions/upload-artifact@v4
         with:
-          name: firewall-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: firewall-release-apk
+          path: android/app/build/outputs/apk/release/*.apk

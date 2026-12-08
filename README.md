@@ -67,8 +67,18 @@ build-native.sh       בונה את libfwcore.so לכל הארכיטקטורות
 ## APK מוכן (בלי להתקין כלום אצלך)
 
 אחרי שהפרויקט בגיטהב: לשונית **Actions ← Build APK ← Run workflow**. בסיום (כמה דקות) מורידים את
-`firewall-debug-apk` מתחתית דף הריצה. הקובץ חתום במפתח debug ומתאים להתקנה אישית
-(מאפשרים "התקנה ממקורות לא ידועים"). ל-Google Play נדרשת חתימת release משלך.
+`firewall-release-apk` מתחתית דף הריצה. כל ריצה (גם אחרי כל push ל-main) בונה **גרסת release**
+(Rust ב-`--release` ו-Gradle `assembleRelease`, בלי R8: הוא היה משנה שמות שה-JNI קורא להם).
+
+**חתימה:** בלי הגדרה נוספת, כל ריצה חותמת במפתח חד-פעמי. ה-APK ניתן להתקנה, אבל עדכון מעל גרסה
+קודמת ידרוש הסרה והתקנה מחדש. כדי לחתום תמיד באותו מפתח, ליצור מפתח פעם אחת:
+```
+keytool -genkeypair -keystore release.jks -alias fw -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 release.jks
+```
+ולהוסיף ב-Settings ← Secrets and variables ← Actions את: `KEYSTORE_B64` (הפלט של base64),
+`KEYSTORE_PASSWORD`, `KEY_ALIAS` (למשל `fw`) ו-`KEY_PASSWORD`. את המפתח עצמו חובה לשמור ולא להעלות למאגר.
+ל-Google Play נדרשת בנוסף חתימה דרך Play App Signing.
 
 ## בנייה מקומית
 
